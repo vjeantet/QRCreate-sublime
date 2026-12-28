@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags: ["**"]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Sans ces outils, les tests de conformité et de relecture sont ignorés.
+      - name: Install the test tools
+        run: sudo apt-get update && sudo apt-get install -y qrencode zbar-tools
+
+      - name: Run the tests
+        run: python3 -m unittest discover -v tests
+
+      - name: Build QRCreate.sublime-package
+        run: |
+          git archive --format=zip -o QRCreate.sublime-package HEAD \
+            .python-version qr_create.py Context.sublime-menu Default.sublime-commands lib LICENSE
+          unzip -l QRCreate.sublime-package
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" QRCreate.sublime-package \
+            --verify-tag --title "QRCreate ${GITHUB_REF_NAME#v}" --generate-notes
