@@ -4,7 +4,7 @@ Package Sublime Text 4 qui affiche le texte sélectionné sous forme de QR code,
 
 ## Utilisation
 
-Sélectionner du texte, clic droit, **Créer un QR code**. L'entrée n'apparaît que s'il y a une sélection. La commande est aussi dans la palette : **QR code : créer depuis la sélection**.
+Sélectionner du texte, clic droit, **QR Create**. L'entrée n'apparaît que s'il y a une sélection. La commande est aussi dans la palette : **QR code : créer depuis la sélection**.
 
 Le QR code s'affiche dans un popup, fermé avec Échap. S'il est trop dense pour la fenêtre, il s'ouvre dans un onglet.
 

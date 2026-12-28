@@ -1,4 +1,4 @@
 [
 	{ "caption": "-", "id": "qr_code" },
-	{ "caption": "Créer un QR code", "command": "qr_code_from_selection" }
+	{ "caption": "QR Create", "command": "qr_code_from_selection" }
 ]
